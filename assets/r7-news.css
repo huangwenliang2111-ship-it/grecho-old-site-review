@@ -1,0 +1,23 @@
+.r7-news {color:#202b37}
+.r7-news .j-crumb>div {min-height:60px;height:auto;padding-block:12px;flex-wrap:wrap}
+.r7-wrap {max-width:1440px;width:84%;margin:auto;padding:35px 0 70px}
+.r7-wrap>h1,.r7-story h1 {color:#193d72;line-height:1.17;margin:12px 0 25px;font-size:clamp(28px,2.7vw,42px)}
+.r7-news time {display:block;color:#50617a;font-variant-numeric:tabular-nums;font-size:14px}
+.r7-news-featured {display:grid;grid-auto-columns:calc(25% - 12px);grid-auto-flow:column;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:20px 0 48px;padding:0 0 14px}
+.r7-news-featured article {scroll-snap-align:start;background:#eff3f8;border-top:3px solid #1e477c;padding:22px;min-width:0}
+.r7-news h2 {font-size:clamp(18px,1.45vw,23px);line-height:1.35;margin:.4em 0;color:#243c61}
+.r7-news h2 a,.r7-story a {color:#19478a;text-decoration:underline;text-underline-offset:.15em}
+.r7-news-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}
+.r7-news-list article {padding:22px 0;border-top:1px solid #bdcad8}
+.r7-unavailable {font-size:13px;color:#57616d}
+.r7-pages {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:34px}
+.r7-pages a,.r7-pages [aria-current] {padding:8px 12px;border:1px solid #c6d2df;color:#19478a}
+.r7-pages [aria-current] {background:#19478a;color:white}
+.r7-story {width:min(85%,880px);margin:40px auto 65px}
+.r7-story p {font-size:17px;line-height:1.7;margin:1em 0}
+.r7-story h2 {margin-top:1.7em}
+.r7-story figure {margin:20px 0}
+.r7-story img {width:100%;height:clamp(180px,30vw,340px);object-fit:cover;display:block}
+.r7-story figcaption {font-size:12px;color:#54616f;margin-top:5px}
+@media (max-width:850px) {.r7-news-list{grid-template-columns:repeat(2,minmax(0,1fr))}.r7-news-featured{grid-auto-columns:56%}}
+@media (max-width:600px) {.r7-wrap,.r7-story{width:calc(100% - 32px)}.r7-wrap{padding-top:16px}.r7-news-list{display:block}.r7-news-featured{grid-auto-columns:84%;margin-bottom:22px}.r7-news-list article{padding:16px 0}.r7-story{margin-top:22px}.r7-story p{font-size:16px}.r7-pages{gap:5px}.r7-pages a,.r7-pages [aria-current]{padding:8px}.r7-news .j-crumb>div{width:calc(100% - 28px);font-size:13px;gap:5px}}

@@ -337,3 +337,9 @@ body:has(#gv-nav.gv-expanded){overflow:hidden}
 .gv-local-dialog label{display:block;font-size:13px;margin:6px 0}
 .gv-local-dialog input,.gv-local-dialog textarea{display:block;width:100%;border:1px solid #bbc3cc;padding:5px}
 .gv-dialog-source,.gv-dialog-product{font-size:13px;overflow-wrap:anywhere}
+
+.gv-card-link{display:flex;flex:1;flex-direction:column;min-width:0;color:inherit;text-decoration:none}
+.gv-card-link:focus-visible{outline:3px solid #17468b;outline-offset:2px}
+.gv-card-link .gv-card-action{color:#17468b}
+
+.gv-news-copy h3 > a[data-review]{display:inline-block}

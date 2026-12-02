@@ -6,5 +6,9 @@
   params.sort();
   const match = [...document.querySelectorAll('template[data-enquiry-query]')]
     .find(template => template.dataset.enquiryQuery === params.toString());
-  if (match) form.prepend(match.content.cloneNode(true));
+  if (match) {
+    form.prepend(match.content.cloneNode(true));
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = location.origin + location.pathname + location.search;
+  }
 })();

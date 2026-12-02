@@ -1,4 +1,14 @@
 .r6-destination { min-height: min(800px, 90vh); color: #272a31; }
+.gv-site .gv-nav-group.r7-active-group > a[data-nav="products"] { color: white; background: #194aa0; padding-inline: 8px; }
+.r7-case { width: min(1100px, calc(100% - 36px)); margin: 36px auto 60px; }
+.r7-case header { text-align: center; margin-bottom: 26px; }
+.r7-case h1 { line-height: 1.2; font-size: clamp(26px, 2.5vw, 40px); }
+.r7-case time,.r7-case figcaption { color: #595f66; font-size: 14px; }
+.r7-case p { line-height: 1.7; max-width: 82ch; margin-block: 15px; }
+.r7-case figure { margin: 24px 0; }
+.r7-case figure img { display: block; width: min(100%,680px); height: auto; }
+.r7-case h2 { color: #193e70; margin: 24px 0 8px; font-size: clamp(20px,2vw,28px); }
+.r7-case a { color: #194aa0; text-decoration: underline; }
 .r6-destination .j-crumb > div { min-height: 62px; height: auto; padding-block: 12px; flex-wrap: wrap; }
 .r6-destination .j-card-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .r6-grid .j-card-actions span { align-self: center; color: #59636d; font-size: 13px; }
@@ -18,6 +28,7 @@
 .r6-facts section { border-top: 1px solid #dae0e5; padding: 18px 0; }
 .r6-facts h2 { margin: 0 0 .4em; font-size: clamp(22px, 2.2vw, 34px); color: #17488a; }
 @media(max-width:700px) {
+ .r7-related p > a { display: inline-block; max-width: 100%; }
  .r6-intro,.r6-selection,.r6-facts { width: calc(100% - 32px); }
  .r6-intro { grid-template-columns: 1fr; gap: 20px; padding-top: 14px; width: calc(100% - 20px); }
  .r6-intro figure { width: 100%; }
