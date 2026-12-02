@@ -1,0 +1,107 @@
+
+/* The outgoing image alone forms the top layer. Its controls are never active. */
+.gv-hero[data-motion-ready] {
+    isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+}
+
+.gv-hero .gv-slide.gv-hero-outgoing {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: gv-image-exit var(--gv-fade-time, 1200ms) cubic-bezier(.24, .13, .27, 1) both;
+}
+
+.gv-hero-outgoing .gv-slide-photo { transform: var(--gv-outgoing-transform, none); }
+
+.gv-hero-outgoing :is(.gv-slide-content, .gv-image-note) {
+    visibility: hidden;
+}
+
+.gv-hero[data-motion-ready] .gv-slide-content {
+    z-index: 3;
+}
+
+/* Absolute paths and paths to local enquiry remain attached to the incoming panel. */
+.gv-hero .gv-slide-arrow, .gv-hero .gv-dots, .gv-hero .gv-scroll {
+    z-index: 4;
+}
+
+.gv-hero .gv-slide-arrow[aria-disabled="true"] { cursor: default; }
+
+:is(.gv-hero-incoming, .gv-hero-initial) .gv-slide-photo {
+    animation: gv-photo-settle 3000ms ease-in-out both;
+}
+
+.gv-hero-initial .gv-slide-content {
+    animation: gv-copy-rise 1500ms linear both;
+}
+
+.gv-hero-incoming .gv-slide-content {
+    animation:
+        gv-copy-enter var(--gv-fade-time, 1200ms) cubic-bezier(.24, .13, .27, 1) both,
+        gv-copy-rise 1500ms linear both;
+}
+
+:is(.gv-hero-incoming, .gv-hero-initial) .gv-slide-content:has(:focus-visible) {
+    animation: none;
+}
+
+@keyframes gv-image-exit {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+@keyframes gv-copy-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes gv-copy-rise {
+    from { translate: 0 var(--gv-copy-rise, 7.8125vw); }
+    to { translate: 0 0; }
+}
+@keyframes gv-photo-settle {
+    from { transform: scale(1.2); }
+    to { transform: scale(1); }
+}
+
+.gv-hero .gv-playback {
+    position: absolute;
+    z-index: 4;
+    right: 2%;
+    top: 3%;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    background: #162b40d9;
+    color: #fff;
+    font: bold 14px Arial,sans-serif;
+    display: grid;
+    place-items: center;
+}
+.gv-hero .gv-playback[aria-pressed="true"]::before { content: "▶"; }
+.gv-hero .gv-playback[aria-pressed="false"]::before { content: "Ⅱ"; }
+
+.gv-hero:not([data-motion-ready]) :is(.gv-slide-arrow, .gv-dots, [data-contact-preview]),
+.gv-hero[data-motion-ready] .gv-hero-contact-fallback {
+    display: none !important;
+}
+
+/* A direct local contact route remains readable even when the script fails to load. */
+.gv-hero:not([data-motion-ready]) .gv-hero-contact-fallback {
+    background: white;
+    color: var(--gv-blue);
+    text-transform: none;
+}
+
+@media (max-width: 560px) {
+    .gv-hero .gv-playback { width: 24px; height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gv-hero-outgoing,
+    :is(.gv-hero-incoming, .gv-hero-initial) :is(.gv-slide-photo, .gv-slide-content) {
+        animation: none !important;
+    }
+}

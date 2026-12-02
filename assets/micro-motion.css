@@ -1,0 +1,64 @@
+/* Only this version's home head loads the effect, and the button still opens
+   the existing local disabled contact dialog. The decorative rings never hit-test. */
+.gv-site .gv-floating-contact {
+    --gv-contact-color: #36b952;
+    top: 70vh;
+    bottom: auto;
+    left: 34px;
+    width: 70px;
+    height: 70px;
+    background: #fff;
+    color: white;
+    outline-offset: 3px;
+    box-shadow: 0 2px 14px #17442d24;
+    isolation: isolate;
+}
+
+.gv-floating-contact::before,
+.gv-floating-contact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--gv-contact-color);
+    border-radius: inherit;
+    background: #36b95222;
+    pointer-events: none;
+    z-index: -1;
+    animation: gv-contact-ripple 1500ms ease-out infinite;
+}
+.gv-floating-contact::after { inset: 7px; animation-delay: 175ms; }
+.gv-site .gv-floating-contact svg {
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--gv-contact-color);
+    animation: gv-contact-ring 1500ms linear infinite;
+}
+
+@keyframes gv-contact-ripple {
+    0% { opacity: 0; transform: scale(1); }
+    13% { opacity: .78; transform: scale(1.06); }
+    100% { opacity: 0; transform: scale(2.14); }
+}
+@keyframes gv-contact-ring {
+    0%, 50%, 100% { transform: rotate(0); }
+    25% { transform: rotate(27deg); }
+    75% { transform: rotate(-27deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gv-floating-contact::before, .gv-floating-contact::after { display: none; }
+    .gv-site .gv-floating-contact svg { animation: none; }
+}
+
+.gv-motion-lab > header {
+    width: min(90vw, 920px);
+    margin: 0 auto;
+    padding-top: 72px;
+    min-height: 103svh;
+}
+.gv-motion-lab .gv-figures {
+    margin: 0 auto max(70px, 28vh);
+    padding: 28px 0 70px;
+}
+.gv-motion-lab [data-counter-target] { font-variant-numeric: tabular-nums; }
