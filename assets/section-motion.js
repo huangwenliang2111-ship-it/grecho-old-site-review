@@ -156,3 +156,87 @@
   reduced.addEventListener('change', sync);
   sync();
 })();
+
+// The server supplies the accessible final figure and the no-script fallback.
+// Only the decorative digits change while a card is in view.
+(() => {
+  const section = document.querySelector('#figures');
+  if (!section || !window.IntersectionObserver || !window.requestAnimationFrame) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const records = new Map();
+  for (const card of section.querySelectorAll('.gv-stat')) {
+    const digits = card.querySelector('.gv-stat-number');
+    const end = Number(digits?.textContent);
+    if (digits && Number.isSafeInteger(end) && end >= 0) {
+      records.set(card, {digits, end, started: null, played: false});
+    }
+  }
+
+  let frame = 0;
+  let cards;
+  let boundary;
+  const duration = 1800;
+
+  function setValue(record, value) {
+    const text = String(value);
+    if (record.digits.textContent !== text) record.digits.textContent = text;
+  }
+  function reset(showFinal) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    for (const record of records.values()) {
+      record.started = null;
+      record.played = false;
+      setValue(record, showFinal ? record.end : 0);
+    }
+  }
+  function advance(now) {
+    frame = 0;
+    let running = false;
+    for (const record of records.values()) {
+      if (record.started === null) continue;
+      const progress = Math.max(0, Math.min(1, (now - record.started) / duration));
+      setValue(record, Math.floor(record.end * progress));
+      if (progress < 1) running = true;
+      else record.started = null;
+    }
+    if (running) frame = requestAnimationFrame(advance);
+  }
+  function configure(preferenceChanged = false) {
+    cards?.disconnect();
+    boundary?.disconnect();
+    reset(true);
+    if (reduced.matches) return;
+
+    const trigger = .15;
+    cards = new IntersectionObserver(entries => {
+      if (reduced.matches) return;
+      for (const entry of entries) {
+        const record = records.get(entry.target);
+        if (record.played || !entry.isIntersecting || entry.intersectionRatio < trigger) continue;
+        record.played = true;
+        record.started = performance.now();
+        setValue(record, 0);
+      }
+      if (!frame && [...records.values()].some(record => record.started !== null)) {
+        frame = requestAnimationFrame(advance);
+      }
+    }, {threshold: trigger});
+
+    boundary = new IntersectionObserver(([entry]) => {
+      if (!reduced.matches && !entry.isIntersecting && entry.boundingClientRect.top >= innerHeight) {
+        // Arm a new downward visit only after the entire section is below view.
+        reset(false);
+      }
+    });
+    for (const [card, record] of records) {
+      const rect = card.getBoundingClientRect();
+      if (rect.top >= innerHeight) setValue(record, 0);
+      else if (preferenceChanged && rect.bottom > 0) record.played = true;
+      cards.observe(card);
+    }
+    boundary.observe(section);
+  }
+  reduced.addEventListener('change', () => configure(true));
+  configure();
+})();

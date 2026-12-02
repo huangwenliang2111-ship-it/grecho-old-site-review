@@ -114,7 +114,11 @@ body:has(#gv-main .gv-hero) {
 }
 .gv-stat { padding: 24px 12px; }
 .gv-stat-value { display: flex; align-items: flex-start; justify-content: center; gap: .45em; }
-#figures .gv-stat-number { font-size: 50px; font-weight: 700; line-height: 1; }
+#figures .gv-stat-digits, #figures .gv-stat-number { font-size: 50px; font-weight: 700; line-height: 1; }
+.gv-stat-digits { display: grid; text-align: right; }
+.gv-stat-digits::before, .gv-stat-number { grid-area: 1 / 1; }
+.gv-stat-digits::before { content: attr(data-final); visibility: hidden; }
+.gv-stat-readable { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gv-stat-unit { font-size: 20px; line-height: 1.1; font-weight: 400; }
 .gv-stat-years { align-self: flex-end; }
 .gv-stat-caption { margin: .7em 0 0; font-size: 17px; line-height: 1.4; }
@@ -125,7 +129,7 @@ body:has(#gv-main .gv-hero) {
   #gv-main #figures { width: 96%; }
   .gv-figures-grid { grid-template-columns: 1fr; min-height: 0; }
   .gv-stat { padding: 17px 12px; }
-  #gv-main #figures .gv-stat-number { font-size: 39.2px; }
+  #gv-main #figures .gv-stat-digits, #gv-main #figures .gv-stat-number { font-size: 39.2px; }
   .gv-stat-unit { font-size: 16px; }
   .gv-stat-caption { font-size: 16px; }
 }
