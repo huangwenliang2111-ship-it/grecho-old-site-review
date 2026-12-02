@@ -26,6 +26,7 @@
   const popups=[];
   for(const [trigger,panel] of [['.gv-language','.gv-language-panel'],['.gv-search','.gv-search-panel']]){
     const button=shell.querySelector(trigger), box=shell.querySelector(panel);
+    if (!button || !box) continue;
     popups.push([button,box]);
     button.addEventListener('click',() => {
       const show=box.hidden;
