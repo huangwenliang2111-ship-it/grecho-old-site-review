@@ -18,7 +18,7 @@
     ['#solutions', [['.gv-section-title', 'up'], ['.gv-sol-grid', 'up']]],
     ['#about', [['.gv-about-copy', 'up'], ['.gv-company-image', 'up']]],
     ['#video', [['#video', 'left']]],
-    ['#figures', [['#figures > div', 'up']]],
+    ['#figures', [['.gv-figures-grid', 'up']]],
     ['#stories', [['.gv-section-title', 'up'], ['.gv-story-grid', 'up']]],
     ['#news', [['#news', 'up']]],
     ['.gv-footer', [['.gv-footer-inner > div', 'left'], ['.gv-footer-bottom', 'up']]],
@@ -37,7 +37,9 @@
       marker.setAttribute('aria-hidden', 'true');
       root.before(marker);
     }
-    return [{root, marker, targets, replay: selector !== '#solutions', duration: ['#video', '#figures'].includes(selector) ? 750 : 1000}];
+    const duration = selector === '#figures' ? 600 : selector === '#video' ? 750 : 1000;
+    const easing = selector === '#figures' ? 'ease' : 'cubic-bezier(.25,.25,.25,1)';
+    return [{root, marker, targets, replay: selector !== '#solutions', duration, easing}];
   });
   const byMarker = new Map(regions.map(region => [region.marker, region]));
 
@@ -60,7 +62,7 @@
         animations.push(element.animate([
           {opacity: 0, transform: start},
           {opacity: 1, transform: 'translate(0, 0)'},
-        ], {duration: region.duration, easing: 'cubic-bezier(.25,.25,.25,1)'}));
+        ], {duration: region.duration, easing: region.easing}));
       }
     } catch {
       for (const animation of animations) animation.cancel();
